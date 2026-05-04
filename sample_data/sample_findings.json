@@ -1,0 +1,55 @@
+[
+  {
+    "risk": "HIGH",
+    "workflow_id": "18374521",
+    "workflow_name": "Welcome series \u2014 new trial signups",
+    "pattern": "reenrollment_static_list_drift",
+    "detail": "Workflow re-enrolls on ALL property changes AND triggers off Static List 'Trial signups (last 30d) \u2014 STATIC SNAPSHOT'. Subscribers who unsub-then-resub will re-fire the entire sequence even though they're already in the static list.",
+    "suggested_fix": "Either: (a) tighten re-enrollment to a single property (e.g. lifecyclestage), OR (b) convert the Static List to an Active List with explicit exit criteria so HubSpot removes already-enrolled contacts from the trigger.",
+    "evidence": {
+      "list_id": 5001,
+      "list_name": "Trial signups (last 30d) \u2014 STATIC SNAPSHOT",
+      "list_type": "STATIC",
+      "reenrollment_policy": "all_property_changes"
+    }
+  },
+  {
+    "risk": "MEDIUM",
+    "workflow_id": "18374521",
+    "workflow_name": "Welcome series \u2014 new trial signups",
+    "pattern": "orphaned_static_list_trigger",
+    "detail": "Static List 'Trial signups (last 30d) \u2014 STATIC SNAPSHOT' last updated 2024-12-15 (505 days ago). Workflow runs against stale membership snapshot.",
+    "suggested_fix": "Refresh the list (or convert to Active), then verify downstream workflow still has the right cohort. Add a property-based exit criterion to prevent re-fires.",
+    "evidence": {
+      "list_id": 5001,
+      "list_name": "Trial signups (last 30d) \u2014 STATIC SNAPSHOT",
+      "list_updated_at": "2024-12-15T00:00:00+00:00",
+      "stale_days": 505
+    }
+  },
+  {
+    "risk": "MEDIUM",
+    "workflow_id": "18374522",
+    "workflow_name": "Q4 2024 product launch \u2014 push to existing customers",
+    "pattern": "orphaned_static_list_trigger",
+    "detail": "Static List 'Active customers \u2014 Pro tier (Q4 2024 segment)' last updated 2024-09-30 (581 days ago). Workflow runs against stale membership snapshot.",
+    "suggested_fix": "Refresh the list (or convert to Active), then verify downstream workflow still has the right cohort. Add a property-based exit criterion to prevent re-fires.",
+    "evidence": {
+      "list_id": 5002,
+      "list_name": "Active customers \u2014 Pro tier (Q4 2024 segment)",
+      "list_updated_at": "2024-09-30T00:00:00+00:00",
+      "stale_days": 581
+    }
+  },
+  {
+    "risk": "LOW",
+    "workflow_id": "18374530",
+    "workflow_name": "Demo follow-up \u2014 7 / 14 / 30 day cadence",
+    "pattern": "long_delay_no_exit",
+    "detail": "Workflow has a >30 day delay step but no goal / exit criteria \u2014 converted contacts continue receiving the sequence.",
+    "suggested_fix": "Add a goal criterion that matches the conversion event so HubSpot pulls converted contacts out of the active branch.",
+    "evidence": {
+      "max_delay_days": ">30"
+    }
+  }
+]

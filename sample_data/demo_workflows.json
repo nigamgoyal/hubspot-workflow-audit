@@ -1,0 +1,77 @@
+[
+  {
+    "id": 18374521,
+    "name": "Welcome series — new trial signups",
+    "type": "DRIP_DELAY",
+    "enabled": true,
+    "reEnrollmentTriggerSetting": {
+      "allowReEnrollmentOnAllPropertyUpdates": true
+    },
+    "triggers": [
+      {
+        "type": "LIST_MEMBERSHIP",
+        "listId": 5001
+      }
+    ],
+    "actions": [
+      {"type": "EMAIL", "stepOrder": 1, "templateId": 901},
+      {"type": "DELAY", "delayMillis": 259200000, "stepOrder": 2},
+      {"type": "EMAIL", "stepOrder": 3, "templateId": 902},
+      {"type": "DELAY", "delayMillis": 432000000, "stepOrder": 4},
+      {"type": "EMAIL", "stepOrder": 5, "templateId": 903}
+    ]
+  },
+  {
+    "id": 18374522,
+    "name": "Q4 2024 product launch — push to existing customers",
+    "type": "DRIP_DELAY",
+    "enabled": true,
+    "reEnrollmentTriggerSetting": {"allowReEnrollmentOnAllPropertyUpdates": false},
+    "triggers": [
+      {
+        "type": "LIST_MEMBERSHIP",
+        "listId": 5002
+      }
+    ],
+    "actions": [
+      {"type": "EMAIL", "stepOrder": 1, "templateId": 950},
+      {"type": "DELAY", "delayMillis": 345600000, "stepOrder": 2},
+      {"type": "EMAIL", "stepOrder": 3, "templateId": 951}
+    ]
+  },
+  {
+    "id": 18374530,
+    "name": "Demo follow-up — 7 / 14 / 30 day cadence",
+    "type": "DRIP_DELAY",
+    "enabled": true,
+    "reEnrollmentTriggerSetting": {"allowReEnrollmentOnAllPropertyUpdates": false},
+    "triggers": [
+      {"type": "PROPERTY_CHANGE", "property": "demo_completed_at"}
+    ],
+    "actions": [
+      {"type": "EMAIL", "stepOrder": 1, "templateId": 1001},
+      {"type": "DELAY", "delayMillis": 604800000, "stepOrder": 2},
+      {"type": "EMAIL", "stepOrder": 3, "templateId": 1002},
+      {"type": "DELAY", "delayMillis": 1209600000, "stepOrder": 4},
+      {"type": "EMAIL", "stepOrder": 5, "templateId": 1003},
+      {"type": "DELAY", "delayMillis": 3456000000, "stepOrder": 6},
+      {"type": "EMAIL", "stepOrder": 7, "templateId": 1004}
+    ]
+  },
+  {
+    "id": 18374540,
+    "name": "Renewal nudge — annual contracts",
+    "type": "DRIP_DELAY",
+    "enabled": true,
+    "reEnrollmentTriggerSetting": {"allowReEnrollmentOnAllPropertyUpdates": false},
+    "triggers": [
+      {"type": "PROPERTY_CHANGE", "property": "renewal_date"}
+    ],
+    "goalCriteria": {"property": "subscription_status", "operator": "EQ", "value": "renewed"},
+    "actions": [
+      {"type": "EMAIL", "stepOrder": 1, "templateId": 1101},
+      {"type": "DELAY", "delayMillis": 604800000, "stepOrder": 2},
+      {"type": "EMAIL", "stepOrder": 3, "templateId": 1102}
+    ]
+  }
+]

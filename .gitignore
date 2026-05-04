@@ -1,0 +1,16 @@
+# Local audit artifacts (never commit a real-account run)
+report.md
+findings.json
+.env
+*.token
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store

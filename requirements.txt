@@ -1,0 +1,2 @@
+# Python 3.9+ standard library only — no external deps.
+# Listed for clarity; pip install -r requirements.txt is a no-op.
